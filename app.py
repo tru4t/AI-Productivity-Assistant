@@ -25,7 +25,7 @@ task = st.sidebar.selectbox(
 
 user_text = st.text_area("Input Text or Prompt:", height=200)
 
-uploaded_file = st.file_uploader("Upload a PDF document", type=["None"])
+uploaded_file = st.file_uploader("Upload a PDF document", type=["pdf"])
 
 if uploaded_file is not None:
     reader = PdfReader(uploaded_file)
