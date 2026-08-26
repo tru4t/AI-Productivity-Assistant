@@ -24,6 +24,16 @@ task = st.sidebar.selectbox(
 
 user_text = st.text_area("Input Text or Prompt:", height=200)
 
+uploaded_file = st.file_uploader("Upload a PDF document", type=["pdf"])
+
+if uploaded_file is not None:
+    reader = PdfReader(uploaded_file)
+    pdf_text = ""
+    for page in reader.pages:
+        pdf_text += page.extract_text() or ""
+    
+    st.success("PDF uploaded and extracted successfully!")
+
 if st.button("Run Task"):
     if not user_text:
         st.warning("Please enter text first.")
